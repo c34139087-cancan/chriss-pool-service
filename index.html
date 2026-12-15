@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chris's Pool Service | Sacramento pool care</title>
+<meta name="description" content="Chris's Pool Service: ten years of looking after Sacramento pools. Request service, call 916.225.4143, and pay by Venmo after the work is done.">
+<meta name="theme-color" content="#12AEDA">
+<meta name="color-scheme" content="light">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="img/icon-192.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;700&family=Kaushan+Script&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<header><div class="wrap">
+<a class="brand" href="#home">Chris's Pool Service</a>  <nav class="topnav" aria-label="Sections">
+    <a href="#services">Services</a><a href="#pay">Pricing</a><a href="#request">Request service</a>
+  </nav>
+</div></header>
+
+<main>
+<section class="hero" id="home"><div class="wrap hero-grid">
+  <div class="hero-text">
+    <div class="marker">10 Years Experience  </div>
+    <h1>Caribbean Blue <em>is What I Do</em></h1>
+    <p class="lede">I've looked after Sacramento pools for ten years. I do the work first, then you pay by Venmo.</p>
+    <div class="cta">
+      <a class="btn" href="#request">Request service</a>
+      <a class="btn ghost" href="tel:+19162254143">Call 916.225.4143</a>
+    </div>
+    <!-- TODO: recheck the Yelp rating and review count before launch -->
+    <p class="yelp"><span aria-hidden="true">★★★★★</span> Rated 5 stars on <a href="https://www.yelp.com/biz/chriss-pool-service-sacramento-2">Yelp</a></p>
+  </div>
+  <div class="hero-art">
+    <img class="logo" src="img/logo.jpg" alt="Chris's Pool Service logo: palm trees, a sunburst and a breaking wave on turquoise" width="1000" height="366">
+  </div>
+</div></section>
+
+<section id="services"><div class="wrap panel">
+  <h2>Two ways to keep it clear</h2>
+  <div class="plans">
+    <article class="plan">
+      <h3>Full Service</h3>
+      <!-- TODO: replace with what Full Service includes (from Chris) -->
+      <p><span class="tbd">what's included</span></p>
+      <p class="note">I'll tell you the price once the work is done.</p>
+      <a class="btn" href="#request">Ask about Full Service</a>
+    </article>
+    <article class="plan">
+      <h3>Chemicals</h3>
+      <!-- TODO: replace with what Chemicals includes (from Chris) -->
+      <p><span class="tbd">what's included</span></p>
+      <p class="note">I'll tell you the price once the work is done.</p>
+      <a class="btn" href="#request">Ask about Chemicals</a>
+    </article>
+  </div>
+</div></section>
+
+<section id="pay"><div class="wrap panel">
+  <h2>No bill until the job is done</h2>
+  <ol class="steps">
+    <li><b>1</b><div><strong>I clean the pool</strong><span>Nothing to pay up front.</span></div></li>
+    <li><b>2</b><div><strong>I send you the price</strong><span>You get the total after the work is done.</span></div></li>
+    <li><b>3</b><div><strong>You pay on Venmo</strong><span>One tap from this app opens my Venmo.</span></div></li>
+  </ol>
+  <!-- The Venmo link is set in js/app.js (CONFIG.venmoUsername) -->
+  <a class="btn" id="pay-btn" href="#pay">Pay with Venmo</a>
+  <p class="msg" id="pay-msg" role="status"></p>
+</div></section>
+
+<section id="request"><div class="wrap panel rgrid">
+  <div>
+    <h2>Tell me about your pool</h2>
+    <p class="muted">A few details are enough. I'll get back to you to set a time.</p>
+    <p class="muted">Or write to me at <a href="mailto:Chrisspoolservice@gmail.com">Chrisspoolservice@gmail.com</a></p>
+  </div>
+  <!-- The Formspree endpoint is set in js/app.js (CONFIG.formspreeEndpoint) -->
+  <form id="request-form" method="POST" novalidate>
+    <div class="two">
+      <label for="r-name">Your name<input type="text" id="r-name" name="name" autocomplete="name" required></label>
+      <label for="r-phone">Phone<input type="tel" id="r-phone" name="phone" autocomplete="tel" required></label>
+    </div>
+    <div class="two">
+      <label for="r-pool">Pool<select id="r-pool" name="pool"><option>In-ground</option><option>Above-ground</option><option>Not sure</option></select></label>
+      <label for="r-water">Water<select id="r-water" name="water"><option>Chlorine</option><option>Saltwater</option><option>Not sure</option></select></label>
+    </div>
+    <label for="r-service">Service<select id="r-service" name="service"><option>Full Service</option><option>Chemicals</option><option>Not sure yet</option></select></label>
+    <label for="r-notes">Anything I should know?<textarea id="r-notes" name="notes"></textarea></label>
+    <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" class="gotcha">
+    <input type="hidden" name="_subject" value="New service request from the website">
+    <button class="btn" type="submit" id="r-send">Send request</button>
+    <p class="msg" id="request-msg" role="status"></p>
+  </form>
+</div></section>
+
+</main>
+
+<!-- "Add to home screen" bar. Stays hidden unless the visitor's phone can install the site (see js/app.js). -->
+<div class="wrap install" id="install" hidden>
+  <p id="install-text"></p>
+  <button class="btn" id="install-btn" type="button" hidden>Add to home screen</button>
+</div>
+
+<footer><div class="wrap">
+  <!-- TODO: fill in the service area and license number (from Chris), or delete those two items -->
+  Chris's Pool Service · Sacramento · <a href="tel:+19162254143">916.225.4143</a> · <a href="mailto:Chrisspoolservice@gmail.com">Chrisspoolservice@gmail.com</a><br>
+  Service area: <span class="tbd">service area</span> · License # <span class="tbd">number</span><br>
+  <a href="https://www.yelp.com/biz/chriss-pool-service-sacramento-2">Yelp</a> · <a href="https://www.facebook.com/chrishillspoolservice">Facebook</a>
+  <!-- TODO (ask Melissa first): <br>Site by Candida Cook -->
+</div></footer>
+
+<nav class="tabs" aria-label="App tabs">
+  <a href="#home" class="on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9h-6v-6H9v6H3z"/></svg>Home</a>
+  <a href="#services"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9q3-3 6 0t6 0 6 0M3 15q3-3 6 0t6 0 6 0"/></svg>Services</a>
+  <a href="#request"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5zM9 9h6M9 13h6"/></svg>Request</a>
+  <a href="#pay"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18"/></svg>Pay</a>
+</nav>
+
+<script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,177 @@
+/* Chris's Pool Service
+   Colors and fonts are set once here as variables, then used everywhere below. */
+:root {
+  --bg: #EEF6F7;        /* light panel tint, form fields */
+  --surface: #FFFFFF;   /* panels */
+  --ink: #0A2A35;       /* main text */
+  --muted: #4A6872;     /* secondary text */
+  --line: #C9DEE3;      /* borders */
+  --accent: #0B7FA3;    /* links, outlines */
+  --pop: #12AEDA;       /* logo turquoise, main buttons */
+  --pop-ink: #04222B;   /* text on turquoise buttons */
+  --wash: #D8EEF3;      /* soft blue fill */
+  --water: #1CACD6;     /* fallback behind the water image */
+  --veil: rgba(255, 255, 255, 0); /* darkens the water in dark mode */
+  --onwater: #062532;   /* text sitting directly on the water */
+  --script: "Kaushan Script", "Brush Script MT", cursive;
+  --body: "Albert Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+body {
+  margin: 0; padding-bottom: 76px;
+  background: var(--water); color: var(--ink);
+  font: 400 17px/1.55 var(--body);
+}
+@media (min-width: 760px) { body { padding-bottom: 0; } }
+
+/* Moving pool water behind the whole page: two copies of the same tile drifting in different directions */
+body::before, body::after {
+  content: ""; position: fixed; inset: -512px; z-index: -1; pointer-events: none;
+  background: linear-gradient(var(--veil), var(--veil)), url(../img/water.jpg);
+  background-size: auto, 512px 512px;
+  animation: drift 70s linear infinite;
+}
+body::after {
+  inset: -700px; opacity: .45; background-size: auto, 700px 700px;
+  animation: drift2 95s linear infinite;
+}
+@keyframes drift { to { transform: translate(512px, 512px); } }
+@keyframes drift2 { to { transform: translate(-700px, 700px); } }
+
+h1, h2, h3, p { margin: 0; }
+h2 { font: 400 clamp(1.9rem, 6vw, 2.6rem)/1.15 var(--script); text-wrap: balance; }
+[hidden] { display: none !important; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.wrap { max-width: 980px; margin: 0 auto; padding: 0 20px; }
+.note { font-size: .9rem; color: var(--muted); }
+.muted { color: var(--muted); }
+
+/* Dashed box = a detail still missing. Search the project for "TODO" to find them all. */
+.tbd {
+  display: inline-block; border: 1.5px dashed currentColor; border-radius: 6px;
+  padding: 0 7px; font-size: .85em; font-weight: 500; color: var(--accent);
+}
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 48px; padding: 0 22px; border-radius: 999px;
+  border: 2px solid var(--pop); background: var(--pop); color: var(--pop-ink);
+  font: 700 1rem var(--body); text-decoration: none; cursor: pointer;
+}
+.btn.ghost { background: var(--surface); border-color: var(--accent); color: var(--accent); }
+.btn[disabled] { opacity: .6; cursor: default; }
+
+/* Header */
+header { position: sticky; top: 0; z-index: 5; background: var(--bg); border-bottom: 1px solid var(--line); }
+header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 58px; }
+.brand { font: 400 1.45rem var(--script); text-decoration: none; }
+.topnav { display: none; gap: 22px; font-weight: 500; }
+.topnav a { text-decoration: none; }
+.topnav a:hover { color: var(--accent); }
+@media (min-width: 760px) { .topnav { display: flex; } }
+
+/* Hero */
+.hero { padding: 32px 0 44px; color: var(--onwater); }
+.hero-grid { display: grid; gap: 28px; align-items: center; }
+.hero-art { order: -1; }
+@media (min-width: 760px) {
+  .hero-grid { grid-template-columns: 1fr 1fr; gap: 44px; }
+  .hero-art { order: 0; }
+}
+/* The logo sits on a taller card in the logo's own turquoise, so it reads as a sign instead of a thin strip */
+.hero-art { padding: 13% 3%; background: #00ADD8; border-radius: 18px; box-shadow: 0 0 0 3px #fff, 0 10px 30px rgba(4, 34, 43, .25); }
+.logo { display: block; width: 100%; height: auto; }
+.marker {
+  display: inline-block; margin-bottom: 16px; padding: 9px 14px;
+  background: #fff; color: #0A2A35; border: 3px solid #0A2A35; border-radius: 4px;
+  font: 700 .95rem/1 var(--body); text-transform: uppercase; letter-spacing: .08em;
+}
+.hero h1 { font: 400 clamp(2.7rem, 10.5vw, 4.5rem)/1.08 var(--script); text-wrap: balance; }
+.hero h1 em { font-style: normal; color: #fff; text-shadow: 0 2px 0 rgba(4, 34, 43, .45), 0 0 14px rgba(4, 34, 43, .35); }
+.lede { margin-top: 16px; max-width: 34ch; font-size: 1.1rem; font-weight: 500; }
+.cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
+.yelp { margin-top: 16px; font-weight: 700; }
+
+/* White panels that sit on the water */
+section:not(.hero) { padding: 12px 0; }
+.panel {
+  width: calc(100% - 32px); padding: 32px 24px;
+  background: var(--surface); border-radius: 22px;
+  box-shadow: 0 6px 24px rgba(4, 34, 43, .18);
+}
+.panel > h2 { margin-bottom: 22px; }
+
+/* Services */
+.plans { display: grid; gap: 16px; }
+@media (min-width: 760px) { .plans { grid-template-columns: 1fr 1fr; } }
+.plan {
+  display: grid; gap: 14px; padding: 22px;
+  border: 1px solid var(--line); border-top: 6px solid var(--pop); border-radius: 14px;
+}
+.plan h3 { font: 400 1.8rem/1.1 var(--script); }
+.plan .btn { justify-self: start; }
+
+/* Paying */
+.steps { list-style: none; margin: 0 0 24px; padding: 0; display: grid; gap: 14px; }
+@media (min-width: 760px) { .steps { grid-template-columns: repeat(3, 1fr); } }
+.steps li { display: flex; gap: 14px; align-items: flex-start; padding: 18px; background: var(--wash); border-radius: 14px; }
+.steps b {
+  flex: none; display: grid; place-items: center; width: 40px; height: 40px;
+  background: #fff; color: #0A2A35; border: 3px solid #0A2A35; border-radius: 4px;
+  font: 700 1.15rem/1 var(--body);
+}
+.steps strong { display: block; }
+.steps span { color: var(--muted); font-size: .95rem; }
+
+/* Status messages under the Venmo button and the form */
+.msg { display: none; margin-top: 14px; padding: 12px 14px; border-left: 4px solid var(--accent); background: var(--wash); border-radius: 0 10px 10px 0; }
+.msg.on { display: block; }
+
+/* Request form */
+.rgrid { display: grid; gap: 28px; }
+@media (min-width: 760px) { .rgrid { grid-template-columns: 4fr 6fr; gap: 44px; } }
+.rgrid .muted { margin-top: 14px; max-width: 36ch; }
+form { display: grid; gap: 16px; }
+.two { display: grid; gap: 16px; }
+@media (min-width: 520px) { .two { grid-template-columns: 1fr 1fr; } }
+label { display: grid; gap: 6px; font-weight: 700; font-size: .92rem; }
+input[type=text], input[type=tel], select, textarea {
+  width: 100%; min-height: 48px; padding: 10px 12px;
+  border: 1.5px solid var(--line); border-radius: 10px;
+  background: var(--bg); color: var(--ink); font: 400 1rem var(--body);
+}
+textarea { min-height: 96px; resize: vertical; }
+.gotcha { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; } /* spam trap, hidden from people */
+form .btn { justify-self: start; }
+
+/* "Add to home screen" bar (only shown on phones that can install the site) */
+.install {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+  width: calc(100% - 32px); margin-top: 12px; padding: 14px 20px;
+  background: var(--surface); border-radius: 16px; font-weight: 500;
+}
+
+/* Footer */
+footer { padding: 28px 0 36px; color: var(--onwater); font-size: .9rem; line-height: 1.9; }
+footer .tbd { color: inherit; }
+
+/* Bottom tab bar on phones */
+.tabs {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 6;
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  background: var(--surface); border-top: 1px solid var(--line);
+  padding-bottom: env(safe-area-inset-bottom, 0);
+}
+.tabs a {
+  display: grid; place-items: center; gap: 2px; min-height: 64px; padding: 8px 4px;
+  text-decoration: none; font: 700 .78rem var(--body); color: var(--muted);
+}
+.tabs svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.tabs a.on { color: var(--accent); }
+@media (min-width: 760px) { .tabs { display: none; } }
