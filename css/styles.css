@@ -177,3 +177,8 @@ footer .tbd { color: inherit; }
 @media (min-width: 760px) { .tabs { display: none; } }
 .brand { display: block; line-height: 0; padding: 6px 0; }
 .brand img { height: 80px; width: auto; display: block; }
+.scan-grid { display: none; gap: 28px; grid-template-columns: 1fr 1fr; }
+.scan-item { display: flex; gap: 18px; align-items: center; }
+.scan-item img { width: 200px; height: 200px; border-radius: 10px; }
+.scan-item h3 { margin-bottom: 4px; font: 700 1.1rem var(--body); }
+@media (min-width: 760px) { .scan-grid { display: grid; } .scan-btn { display: none; } }

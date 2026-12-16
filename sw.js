@@ -1,7 +1,7 @@
 /* Service worker for Chris's Pool Service.
    IMPORTANT: every time you change the site, bump the version number below
    (v1 -> v2 -> v3). That tells phones to fetch the new files. */
-const CACHE = 'chriss-pool-service-v3';
+const CACHE = 'chriss-pool-service-v4';
 
 const ASSETS = [
   './',
@@ -9,7 +9,7 @@ const ASSETS = [
   'css/styles.css',
   'js/app.js',
   'manifest.webmanifest',
-  'img/logo-v2.pngg',
+  'img/logo-v2.png',
   'img/water.jpg',
   'img/icon-192.png',
   'img/icon-512.png',
