@@ -9,7 +9,7 @@ const ASSETS = [
   'css/styles.css',
   'js/app.js',
   'manifest.webmanifest',
-  'img/logo.jpg',
+  'img/logo-v2.pngg',
   'img/water.jpg',
   'img/icon-192.png',
   'img/icon-512.png',
