@@ -1,7 +1,7 @@
 /* Service worker for Chris's Pool Service.
    IMPORTANT: every time you change the site, bump the version number below
    (v1 -> v2 -> v3). That tells phones to fetch the new files. */
-const CACHE = 'chriss-pool-service-v6';
+const CACHE = 'chriss-pool-service-v7';
 
 const ASSETS = [
   './',
@@ -41,5 +41,5 @@ self.addEventListener('fetch', function (event) {
     return;
   }
   // Everything else: saved copy first, then the network
-  event.respondWith(caches.match(req).then(function (hit) { return hit || fetch(req); }));
+  event.respondWith(fetch(req).then(function (res) { var copy = res.clone(); caches.open(CACHE).then(function (c) { c.put(req, copy); }); return res; }).catch(function () { return caches.match(req); }));
 });
