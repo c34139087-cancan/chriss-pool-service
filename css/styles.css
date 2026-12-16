@@ -94,7 +94,7 @@ header .wrap { display: flex; align-items: center; justify-content: space-betwee
 }
 .hero h1 { font: 400 clamp(2.7rem, 10.5vw, 4.5rem)/1.08 var(--script); text-wrap: balance; }
 .hero h1 em { font-style: normal; color: #fff; text-shadow: 0 2px 0 rgba(4, 34, 43, .45), 0 0 14px rgba(4, 34, 43, .35); }
-.lede { margin-top: 16px; max-width: 34ch; font-size: 1.1rem; font-weight: 500; }
+.lede { margin-top: 16px; max-width: 46ch; font-size: 1.1rem; font-weight: 500; }
 .cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
 .yelp { margin-top: 16px; font-weight: 700; }
 
